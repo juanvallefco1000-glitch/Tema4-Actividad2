@@ -1,0 +1,8 @@
+services:
+  api:
+    restart: always
+    environment:
+      NODE_ENV: production
+
+  mongo:
+    restart: always

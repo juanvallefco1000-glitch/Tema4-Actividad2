@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    container_name: ${PROJECT_NAME}_api
+    ports:
+      - "${API_PORT}:3000"
+    environment:
+      PROJECT_NAME: ${PROJECT_NAME}
+      NODE_ENV: ${NODE_ENV}
+      API_PORT: 3000
+      DB_NAME: ${DB_NAME}
+      MONGO_URI: ${MONGO_URI}
+    depends_on:
+      - mongo
+    networks:
+      - app_network
+
+  mongo:
+    image: ${MONGO_IMAGE}
+    container_name: ${PROJECT_NAME}_mongo
+    ports:
+      - "27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_network
+
+networks:
+  app_network:
+
+volumes:
+  mongo_data:

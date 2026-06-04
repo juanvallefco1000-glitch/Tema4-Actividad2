@@ -1,0 +1,8 @@
+services:
+  api:
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+
+  mongo:
+    restart: unless-stopped
